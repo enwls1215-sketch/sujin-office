@@ -324,6 +324,12 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{animation-play
   .app main{padding-bottom:90px}
   .tabbar{border-radius:0 0 30px 30px}
 }
+@media (max-width:340px){
+  .motion-label{display:none}
+  .updated{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-name{font-size:11px}
+  .room-count{font-size:8.5px;padding:1px 4px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;animation-iteration-count:1 !important}
 }

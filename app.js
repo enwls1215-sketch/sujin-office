@@ -76,7 +76,7 @@
           'aria-label="' + esc(room.name) + " 상세 보기" + '">' +
           '<span class="room-top">' +
             '<span class="room-emoji" aria-hidden="true">' + esc(room.emoji) + "</span>" +
-            '<span class="room-name">' + esc(room.name) + "</span>" +
+            '<span class="room-name">' + esc(room.short || room.name) + "</span>" +
             '<span class="room-count">오늘 ' + esc(room.stats.doing) + "건</span>" +
           "</span>" +
           '<span class="scene" style="--soft:' + esc(room.soft) + '">' +
