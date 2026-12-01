@@ -34,6 +34,8 @@ GitHub Pages에서 바로 열리고, 휴대폰 홈 화면에 추가하면 앱처
 
 날짜는 `YYYY-MM-DD`, 시각은 `YYYY-MM-DD HH:MM KST` 형식으로 적어 주세요.
 
+`styles.css`·`app.js`·`index.html`을 고쳤을 때는 `sw.js`의 `CACHE` 이름을 `sujin-office-v2`처럼 올려 주세요. 예전 화면이 캐시에 남아 있을 수 있습니다. `data.json`만 고칠 때는 그대로 두어도 됩니다(항상 네트워크에서 먼저 받아옵니다).
+
 ## 배포
 
 `main` 브랜치 루트를 GitHub Pages로 올리면 됩니다. 빌드 과정은 없습니다.
