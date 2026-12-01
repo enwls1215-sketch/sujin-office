@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수진 AI 오피스</title>
+<meta name="description" content="수진의 하루를 대신 뛰어다니는 AI 비서실 — 오피스 맵, 수익 대시보드, 발표 캘린더.">
+<meta name="theme-color" content="#FFD84D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="수진 AI 오피스">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><use href="#dini-face"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1>수진 AI 오피스</h1>
+          <p class="brand-sub">디니가 뛰어다니는 비서실</p>
+        </div>
+      </div>
+      <div class="status" id="status-pill"><span class="dot"></span><span id="status-text">운영중</span></div>
+    </div>
+    <div class="topbar-row meta-row">
+      <span class="updated" id="updated">마지막 업데이트 · 2026-12-02 06:45 KST</span>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" aria-label="캐릭터 움직임 켜기/끄기">
+        <span class="motion-label">움직임</span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+        <span class="motion-state" id="motion-state">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. 오피스 맵 -->
+    <section class="panel is-active" id="panel-office" aria-labelledby="tab-office">
+      <div class="panel-head">
+        <h2>🏢 오피스 맵</h2>
+        <p>방을 누르면 오늘 현황을 볼 수 있어요</p>
+      </div>
+      <div class="rooms" id="rooms"></div>
+      <p class="hint">💡 캐릭터를 눌러도 방이 열려요</p>
+    </section>
+
+    <!-- 2. 대시보드 -->
+    <section class="panel" id="panel-dash" aria-labelledby="tab-dash">
+      <div class="panel-head">
+        <h2>📊 대시보드</h2>
+        <p>12월 수익 목표 진행률</p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top">
+          <div>
+            <p class="goal-label" id="goal-label">12월 수익 목표</p>
+            <p class="goal-amount"><strong id="goal-current">73,800</strong><span>원</span> <em>/ <span id="goal-total">150,000</span>원</em></p>
+          </div>
+          <div class="goal-percent"><strong id="goal-percent">49</strong><span>%</span></div>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="49" id="goal-bar">
+          <span class="bar-fill" id="bar-fill"></span>
+        </div>
+        <p class="goal-foot">확정·유력 <strong id="goal-confirmed">73,800원</strong> · 남은 <strong id="goal-left">76,200원</strong>도 채우는 중 💪</p>
+      </div>
+
+      <div class="dash-grid" id="channels"></div>
+
+      <div class="goal-note">
+        <span class="note-emoji">🎯</span>
+        <p>추첨 운에 맡기지 않고 <strong>클립·모니터단·기자단</strong>처럼 확정에 가까운 것부터 채워요.</p>
+      </div>
+
+      <div class="plan-card">
+        <h3>남은 76,200원 채우는 순서</h3>
+        <ol class="plan-list">
+          <li><span class="plan-no">1</span><span><b>매일 클립 선플</b><em>댓글 10개면 하루 1,000원 · 12월 최대 30,000원</em></span></li>
+          <li><span class="plan-no">2</span><span><b>12/04 마주인 1기 발표</b><em>선정되면 기본 5만 원 · 12/07~13 활동</em></span></li>
+          <li><span class="plan-no">3</span><span><b>12/11 이후 기자단 원고료</b><em>블로그 재개와 함께 1~3만 원대 캠페인</em></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. 발표 캘린더 -->
+    <section class="panel" id="panel-cal" aria-labelledby="tab-cal">
+      <div class="panel-head">
+        <h2>📅 발표 캘린더</h2>
+        <p>확인할 날짜만 모았어요</p>
+      </div>
+      <div class="calendar" id="calendar"></div>
+    </section>
+
+    <!-- 4. 오늘 한 일 -->
+    <section class="panel" id="panel-today" aria-labelledby="tab-today">
+      <div class="panel-head">
+        <h2>📋 오늘 한 일</h2>
+        <p id="today-date">2026년 12월 2일 수요일</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="done-card" id="done-card"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="메뉴">
+    <button class="tab is-active" id="tab-office" role="tab" aria-selected="true" aria-controls="panel-office" data-target="panel-office">
+      <span class="tab-ico">🏢</span><span>오피스</span>
+    </button>
+    <button class="tab" id="tab-dash" role="tab" aria-selected="false" aria-controls="panel-dash" data-target="panel-dash">
+      <span class="tab-ico">📊</span><span>대시보드</span>
+    </button>
+    <button class="tab" id="tab-cal" role="tab" aria-selected="false" aria-controls="panel-cal" data-target="panel-cal">
+      <span class="tab-ico">📅</span><span>캘린더</span>
+    </button>
+    <button class="tab" id="tab-today" role="tab" aria-selected="false" aria-controls="panel-today" data-target="panel-today">
+      <span class="tab-ico">📋</span><span>오늘</span>
+    </button>
+  </nav>
+</div>
+
+<!-- room detail sheet -->
+<div class="sheet-wrap" id="sheet-wrap" hidden>
+  <div class="sheet-dim" id="sheet-dim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-title-wrap">
+        <span class="sheet-emoji" id="sheet-emoji">🎁</span>
+        <div>
+          <h3 id="sheet-title">기프티콘실</h3>
+          <p class="sheet-sub" id="sheet-sub">오늘도 응모 중</p>
+        </div>
+      </div>
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="stat-row" id="sheet-stats"></div>
+    <ul class="detail-list" id="sheet-list"></ul>
+    <p class="sheet-note" id="sheet-note"></p>
+  </div>
+</div>
+
+<!-- shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="diniGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE477"/>
+      <stop offset="1" stop-color="#FFC93C"/>
+    </linearGradient>
+    <g id="dini-face">
+      <rect x="20" y="26" width="60" height="50" rx="24" fill="url(#diniGrad)" stroke="#5C4526" stroke-width="3"/>
+      <circle cx="42" cy="49" r="3.4" fill="#4A3B2A"/>
+      <circle cx="58" cy="49" r="3.4" fill="#4A3B2A"/>
+      <circle cx="43" cy="48" r="1.1" fill="#fff"/>
+      <circle cx="59" cy="48" r="1.1" fill="#fff"/>
+      <path d="M45 60 q5 4 10 0" fill="none" stroke="#5C4526" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
