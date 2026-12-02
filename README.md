@@ -34,7 +34,9 @@ GitHub Pages에서 바로 열리고, 휴대폰 홈 화면에 추가하면 앱처
 
 날짜는 `YYYY-MM-DD`, 시각은 `YYYY-MM-DD HH:MM KST` 형식으로 적어 주세요.
 
-`styles.css`·`app.js`·`index.html`을 고쳤을 때는 `sw.js`의 `CACHE` 이름을 `sujin-office-v2`처럼 올려 주세요. 예전 화면이 캐시에 남아 있을 수 있습니다. `data.json`만 고칠 때는 그대로 두어도 됩니다(항상 네트워크에서 먼저 받아옵니다).
+`styles.css`·`app.js`·`index.html`을 고쳤을 때는 `sw.js`의 `CACHE` 이름을 `sujin-office-v4`처럼 올려 주세요. 예전 화면이 캐시에 남아 있을 수 있습니다. `data.json`만 고칠 때는 그대로 두어도 됩니다(항상 네트워크에서 먼저 받아옵니다).
+
+셸 파일은 설치 시 HTTP 캐시를 건너뛰고 새로 받고, 문서(HTML) 요청도 네트워크 우선으로 바뀌었습니다(v3). 그래서 `data.json`을 포함한 일상 갱신은 다음 방문에 바로 반영됩니다.
 
 ## 배포
 
