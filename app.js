@@ -148,6 +148,8 @@
     $("#goal-percent").textContent = (pct % 1 === 0 ? pct : pct.toFixed(1));
     $("#goal-confirmed").textContent = nfmt(cur) + "원";
     $("#goal-left").textContent = nfmt(Math.max(0, total - cur)) + "원";
+    var planTitle = $("#plan-title");
+    if (planTitle) planTitle.textContent = "남은 " + nfmt(Math.max(0, total - cur)) + "원 채우는 순서";
     $("#goal-bar").setAttribute("aria-valuenow", String(pct));
 
     $("#channels").innerHTML = (state.data.channels || []).map(function (c) {
