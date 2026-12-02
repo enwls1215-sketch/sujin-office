@@ -1,5 +1,5 @@
 /* 수진 AI 오피스 — service worker */
-const CACHE = "sujin-office-v2";
+const CACHE = "sujin-office-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,9 +11,22 @@ const SHELL = [
   "./icon-512.png"
 ];
 
+/* 셸을 캐시할 때는 HTTP 캐시를 건너뛰고 항상 네트워크에서 새로 받아온다.
+   (안 그러면 갱신 직후 설치된 SW가 예전 파일을 캐시에 담아 계속 보여준다) */
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        Promise.all(
+          SHELL.map((url) =>
+            fetch(new Request(url, { cache: "reload" })).then((res) => {
+              if (res && res.ok) return cache.put(url, res);
+            })
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -42,6 +55,20 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  /* 문서(HTML)도 최신을 먼저 시도하고, 실패하면 캐시로 — 화면 문구가 굳지 않게 */
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
     );
     return;
   }
