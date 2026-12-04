@@ -1,5 +1,5 @@
 /* 수진 AI 오피스 — service worker */
-const CACHE = "sujin-office-v3";
+const CACHE = "sujin-office-v4";
 const SHELL = [
   "./",
   "./index.html",

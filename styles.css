@@ -204,6 +204,8 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{animation-play
 .bar-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#FFB43C,#FF8A5B);transition:width 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 8px rgba(255,140,70,.5)}
 .goal-foot{margin-top:9px;font-size:10.5px;font-weight:700;color:#7A5A18;position:relative;z-index:1}
 .goal-foot strong{font-weight:900;color:#4E3B12}
+.goal-scope{margin-top:3px;font-size:9.5px;font-weight:600;color:#96712A;position:relative;z-index:1}
+.goal-scope[hidden]{display:none}
 
 .dash-grid{display:grid;gap:8px;margin-top:14px}
 .chan{

@@ -148,6 +148,17 @@
     $("#goal-percent").textContent = (pct % 1 === 0 ? pct : pct.toFixed(1));
     $("#goal-confirmed").textContent = nfmt(cur) + "원";
     $("#goal-left").textContent = nfmt(Math.max(0, total - cur)) + "원";
+    var scope = $("#goal-scope");
+    if (scope) {
+      if (g.note) { scope.textContent = g.note; scope.hidden = false; }
+      else { scope.textContent = ""; scope.hidden = true; }
+    }
+    var planList = $("#plan-list");
+    if (planList) {
+      planList.innerHTML = (state.data.plan || []).map(function (p, i) {
+        return '<li><span class="plan-no">' + esc(i + 1) + '</span><span><b>' + esc(p.title) + "</b><em>" + esc(p.sub) + "</em></span></li>";
+      }).join("");
+    }
     var planTitle = $("#plan-title");
     if (planTitle) planTitle.textContent = "남은 " + nfmt(Math.max(0, total - cur)) + "원 채우는 순서";
     $("#goal-bar").setAttribute("aria-valuenow", String(pct));
